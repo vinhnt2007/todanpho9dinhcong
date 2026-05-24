@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổ Dân Phố Số 9 – Phường Định Công</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c0392b;
+    --gold: #d4a843;
+    --dark: #1a1207;
+    --cream: #fdf6e8;
+    --warm: #f5ede0;
+    --muted: #7a6a55;
+    --border: rgba(212,168,67,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,18,7,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(192,57,43,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(212,168,67,0.12) 0%, transparent 55%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(212,168,67,0.06)' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  /* Decorative diagonal stripe */
+  .hero-stripe {
+    position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 120px;
+    background: var(--cream);
+    clip-path: polygon(0 60%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 24px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    font-weight: 600;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900; color: #fff;
+    line-height: 1; letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1.25rem; color: rgba(255,255,255,0.6);
+    font-weight: 300; margin-bottom: 48px;
+    max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+  .hero-btn {
+    display: inline-block; padding: 16px 40px;
+    background: var(--red); color: #fff;
+    font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .hero-btn:hover { background: #a93226; transform: translateY(-2px); }
+
+  /* ── STATS BAND ── */
+  .stats {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 40px 32px; text-align: center;
+    border-right: 1px solid var(--border);
+    animation: fadeUp 0.6s ease both;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 8px; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 48px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--red); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--red); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 20px;
+  }
+  .section-body { color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-img {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #c0392b22, #d4a84322);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 6rem; color: var(--gold); overflow: hidden;
+    position: relative;
+  }
+  .about-img-frame::before {
+    content: '';
+    position: absolute; inset: -40px;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 10px,
+      rgba(212,168,67,0.04) 10px, rgba(212,168,67,0.04) 11px
+    );
+  }
+  .about-img-deco {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border: 3px solid var(--gold); opacity: 0.3;
+  }
+  .about-list { margin-top: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .about-list-item {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .about-list-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .about-list-text strong { display: block; font-weight: 600; margin-bottom: 2px; }
+  .about-list-text span { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── LEADERSHIP ── */
+  .leadership {
+    background: var(--warm);
+    text-align: center;
+  }
+  .leadership-header { margin-bottom: 64px; }
+  .leadership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; max-width: 900px; margin: 0 auto; }
+  .leader-card {
+    background: #fff; border: 1px solid var(--border);
+    padding: 40px 24px; text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .leader-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .leader-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .leader-card:hover::before { transform: scaleX(1); }
+  .leader-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--gold));
+    margin: 0 auto 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: #fff; font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+  .leader-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+  .leader-role { font-size: 0.8rem; color: var(--red); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .leader-phone { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── NEWS ── */
+  .news { background: var(--cream); }
+  .news-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .news-link { color: var(--red); text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  .news-card {
+    background: #fff; border: 1px solid rgba(0,0,0,0.07);
+    overflow: hidden; transition: box-shadow 0.3s;
+  }
+  .news-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .news-thumb {
+    aspect-ratio: 16/9; background: linear-gradient(135deg, #c0392b15, #d4a84325);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: var(--gold);
+  }
+  .news-card:nth-child(1) .news-thumb { aspect-ratio: 16/7; }
+  .news-body { padding: 24px; }
+  .news-date { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 8px; }
+  .news-card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.4; margin-bottom: 8px; font-weight: 700; }
+  .news-card:nth-child(2) .news-card-title,
+  .news-card:nth-child(3) .news-card-title { font-size: 0.95rem; }
+  .news-excerpt { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .news-tag {
+    display: inline-block; padding: 3px 10px;
+    background: var(--red); color: #fff;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--dark); }
+  .services .section-title { color: #fff; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 56px; }
+  .service-item {
+    background: rgba(255,255,255,0.04); padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+    position: relative;
+  }
+  .service-item:hover { background: rgba(212,168,67,0.07); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 900;
+    color: rgba(212,168,67,0.15); line-height: 1;
+    margin-bottom: 16px;
+  }
+  .service-icon { font-size: 2rem; margin-bottom: 16px; }
+  .service-title { color: #fff; font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; }
+  .service-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--warm);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+  .contact-row {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 24px; background: #fff; border-left: 4px solid var(--red);
+  }
+  .contact-row-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .contact-row-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+  .contact-row-value { font-weight: 600; }
+  .contact-form { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 6px; }
+  .form-field label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  .form-field input, .form-field textarea {
+    padding: 14px 16px; border: 1px solid rgba(0,0,0,0.15);
+    background: #fff; font-family: inherit; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--red); }
+  .form-field textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    padding: 16px 36px; background: var(--red); color: #fff;
+    border: none; cursor: pointer; font-family: inherit;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: #a93226; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e0b05; color: rgba(255,255,255,0.45);
+    padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1rem; }
+  .footer-copy { font-size: 0.8rem; }
+
+  /* ── FLAG DECO ── */
+  .flag-row {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 20px; background: var(--dark);
+  }
+  .flag-star { color: var(--gold); font-size: 1.2rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .about, .contact { grid-template-columns: 1fr; gap: 40px; }
+    .leadership-grid, .services-grid { grid-template-columns: 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .news-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tổ Dân Phố Số 9</div>
+  <ul class="nav-links">
+    <li><a href="#about">Giới thiệu</a></li>
+    <li><a href="#leadership">Ban quản lý</a></li>
+    <li><a href="#news">Tin tức</a></li>
+    <li><a href="#services">Dịch vụ</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Cộng đồng · Đoàn kết · Văn minh</div>
+    <h1 class="hero-title">Tổ Dân Phố<br><span>Số 7</span></h1>
+    <p class="hero-subtitle">Phường Định Công, Hà Nội<br>Xây dựng khu dân cư văn minh, an toàn và thân thiện</p>
+    <a href="#about" class="hero-btn">Tìm hiểu thêm</a>
+  </div>
+  <div class="hero-stripe"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item fade-in">
+    <div class="stat-num">248</div>
+    <div class="stat-label">Hộ dân</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">920+</div>
+    <div class="stat-label">Nhân khẩu</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">15</div>
+    <div class="stat-label">Năm thành lập</div>
+  </div>
+  <div class="stat-item fade-in">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Lần đạt danh hiệu TDP Văn Hóa</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img fade-in">
+    <div class="about-img-frame">🏘️</div>
+    <div class="about-img-deco"></div>
+  </div>
+  <div class="fade-in">
+    <div class="section-tag">Về chúng tôi</div>
+    <h2 class="section-title">Cộng đồng văn minh, đoàn kết phát triển</h2>
+    <p class="section-body">Tổ Dân Phố Số 9 là đơn vị hành chính cơ sở thuộc Phường Định Công, Hà Nội. Với truyền thống đoàn kết lâu đời, chúng tôi không ngừng nỗ lực xây dựng môi trường sống an lành, văn minh và thân thiện cho toàn thể cư dân.</p>
+    <div class="about-list">
+      <div class="about-list-item">
+        <div class="about-list-icon">🏆</div>
+        <div class="about-list-text">
+          <strong>Tổ Dân Phố Văn Hóa</strong>
+          <span>Đạt danh hiệu Tổ dân phố văn hóa 3 năm liên tiếp 2021–2023</span>
+        </div>
+      </div>
+      <div class="about-list-item">
+        <div class="about-list-icon">🔒</div>
+        <div class="about-list-text">
+          <strong>An ninh trật tự tốt</strong>
+          <span>Duy trì trật tự an toàn, không có tệ nạn xã hội</span>
+        </div>
+      </div>
+      <div class="about-list-item">
+        <div class="about-list-icon">🌿</div>
+        <div class="about-list-text">
+          <strong>Môi trường xanh – sạch – đẹp</strong>
+          <span>Vệ sinh môi trường và cây xanh được chăm sóc thường xuyên</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="leadership" id="leadership">
+  <div class="leadership-header fade-in">
+    <div class="section-tag" style="justify-content:center">Ban quản lý</div>
+    <h2 class="section-title">Đội ngũ lãnh đạo tổ dân phố</h2>
+  </div>
+  <div class="leadership-grid">
+    <div class="leader-card fade-in">
+      <div class="leader-avatar">N</div>
+      <div class="leader-name">Ông Nguyễn Văn Minh</div>
+      <div class="leader-role">Tổ Trưởng</div>
+      <div class="leader-phone">📞 0912 345 678</div>
+    </div>
+    <div class="leader-card fade-in">
+      <div class="leader-avatar">T</div>
+      <div class="leader-name">Bà Trần Thị Lan</div>
+      <div class="leader-role">Tổ Phó</div>
+      <div class="leader-phone">📞 0934 567 890</div>
+    </div>
+    <div class="leader-card fade-in">
+      <div class="leader-avatar">L</div>
+      <div class="leader-name">Ông Lê Quốc Hùng</div>
+      <div class="leader-role">Trưởng Ban ANTT</div>
+      <div class="leader-phone">📞 0967 891 234</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="news-header fade-in">
+    <div>
+      <div class="section-tag">Tin tức & Thông báo</div>
+      <h2 class="section-title">Cập nhật mới nhất</h2>
+    </div>
+    <a href="#" class="news-link">Xem tất cả →</a>
+  </div>
+  <div class="news-grid">
+    <div class="news-card fade-in">
+      <div class="news-thumb">📢</div>
+      <div class="news-body">
+        <div class="news-tag">Thông báo</div>
+        <div class="news-date">15/05/2025</div>
+        <div class="news-card-title">Thông báo họp tổ dân phố tháng 6 năm 2025 – Bầu ban quản lý nhiệm kỳ mới</div>
+        <div class="news-excerpt">Kính mời toàn thể cư dân tham dự cuộc họp tổ dân phố định kỳ vào ngày 20/06/2025 lúc 19h00 tại Nhà văn hóa phường.</div>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <div class="news-thumb" style="font-size:2rem">🎉</div>
+      <div class="news-body">
+        <div class="news-tag">Sự kiện</div>
+        <div class="news-date">01/05/2025</div>
+        <div class="news-card-title">Tổ dân phố số 9 tổ chức ngày hội đại đoàn kết toàn dân</div>
+        <div class="news-excerpt">Sự kiện thu hút đông đảo bà con tham gia với nhiều hoạt động văn nghệ, thể thao sôi nổi.</div>
+      </div>
+    </div>
+    <div class="news-card fade-in">
+      <div class="news-thumb" style="font-size:2rem">🧹</div>
+      <div class="news-body">
+        <div class="news-tag">Môi trường</div>
+        <div class="news-date">20/04/2025</div>
+        <div class="news-card-title">Ra quân vệ sinh môi trường, trồng cây xanh đầu năm 2025</div>
+        <div class="news-excerpt">Hơn 100 hộ dân đã tham gia chiến dịch dọn vệ sinh và trồng 50 cây xanh trong khu dân cư.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="fade-in">
+    <div class="section-tag" style="color:var(--gold)"><span style="background:var(--gold)"></span>Dịch vụ & Tiện ích</div>
+    <h2 class="section-title" style="color:#fff">Chúng tôi hỗ trợ cư dân</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-item fade-in">
+      <div class="service-num">01</div>
+      <div class="service-icon">📋</div>
+      <div class="service-title">Hành chính – Giấy tờ</div>
+      <div class="service-desc">Hỗ trợ xác nhận hộ khẩu, tạm trú tạm vắng, lý lịch cư trú và các thủ tục hành chính cơ bản.</div>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">02</div>
+      <div class="service-icon">🛡️</div>
+      <div class="service-title">An ninh – Trật tự</div>
+      <div class="service-desc">Tuần tra, bảo đảm an ninh trật tự khu dân cư. Đường dây nóng phản ánh sự cố 24/7.</div>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">03</div>
+      <div class="service-icon">🌿</div>
+      <div class="service-title">Vệ sinh Môi trường</div>
+      <div class="service-desc">Tổ chức vệ sinh định kỳ, thu gom rác thải, duy trì cây xanh và không gian công cộng.</div>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">04</div>
+      <div class="service-icon">🤝</div>
+      <div class="service-title">Hòa giải – Tranh chấp</div>
+      <div class="service-desc">Hỗ trợ hòa giải các tranh chấp nhỏ giữa các hộ dân trong khu vực dân cư.</div>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">05</div>
+      <div class="service-icon">💊</div>
+      <div class="service-title">Chăm sóc Sức khỏe</div>
+      <div class="service-desc">Phối hợp trạm y tế phường tổ chức khám sức khỏe định kỳ, tiêm phòng miễn phí cho trẻ em.</div>
+    </div>
+    <div class="service-item fade-in">
+      <div class="service-num">06</div>
+      <div class="service-icon">📚</div>
+      <div class="service-title">Giáo dục – Học bổng</div>
+      <div class="service-desc">Trao học bổng khuyến học cho con em xuất sắc, tổ chức lớp học miễn phí mùa hè.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="fade-in">
+    <div class="section-tag">Liên hệ</div>
+    <h2 class="section-title">Kết nối với chúng tôi</h2>
+    <p class="section-body">Mọi phản ánh, kiến nghị hoặc đề xuất của cư dân đều được chúng tôi lắng nghe và giải quyết kịp thời.</p>
+    <div class="contact-info">
+      <div class="contact-row">
+        <div class="contact-row-icon">📍</div>
+        <div>
+          <div class="contact-row-label">Địa chỉ</div>
+          <div class="contact-row-value">Số 12 Định Công, Phường Định Công, Hà Nội</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">📞</div>
+        <div>
+          <div class="contact-row-label">Đường dây nóng</div>
+          <div class="contact-row-value">0912 345 678 (Tổ trưởng – ông Nguyễn Văn Minh)</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-row-icon">⏰</div>
+        <div>
+          <div class="contact-row-label">Giờ tiếp dân</div>
+          <div class="contact-row-value">Thứ 2 – Thứ 6: 8:00 – 11:30 & 14:00 – 17:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="fade-in">
+    <div class="section-tag">Gửi ý kiến</div>
+    <h2 class="section-title">Phản ánh & Kiến nghị</h2>
+    <div class="contact-form">
+      <div class="form-field">
+        <label>Họ và tên</label>
+        <input type="text" placeholder="Nguyễn Văn A">
+      </div>
+      <div class="form-field">
+        <label>Số điện thoại</label>
+        <input type="tel" placeholder="09xx xxx xxx">
+      </div>
+      <div class="form-field">
+        <label>Tiêu đề</label>
+        <input type="text" placeholder="Nội dung phản ánh">
+      </div>
+      <div class="form-field">
+        <label>Nội dung</label>
+        <textarea placeholder="Mô tả chi tiết vấn đề hoặc kiến nghị của bạn..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Cảm ơn bạn đã gửi ý kiến! Chúng tôi sẽ phản hồi trong 1–2 ngày làm việc.')">Gửi phản ánh →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FLAG ROW -->
+<div class="flag-row">
+  <span class="flag-star">★</span>
+  <span class="flag-star">★</span>
+  <span class="flag-star">★</span>
+  <span style="color:rgba(255,255,255,0.3); font-size:0.8rem; padding: 0 16px; letter-spacing:0.15em; text-transform:uppercase">Đoàn kết · Kỷ cương · Văn minh · Phát triển</span>
+  <span class="flag-star">★</span>
+  <span class="flag-star">★</span>
+  <span class="flag-star">★</span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tổ Dân Phố Số 9 – Phường Định Công</div>
+  <div class="footer-copy">© 2025 Tổ Dân Phố Số 9. Xây dựng cộng đồng văn minh.</div>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
